@@ -1,1 +1,50 @@
-To be documented
+# Setting up the development environment
+
+    git clone git@github.com:matematikk-mooc/mmooc
+    cd mmooc
+    ./mgit clone
+
+If you are using boot2docker:
+
+    ./b2d init
+
+To keep local Canvas changes in sync with boot2docker VM guest:
+
+    ./b2d watch
+
+*End boot2docker section*
+
+Copy dependencies and configuration from the pre-installed canvas.
+
+    docker run --rm -v $(pwd)/canvas-lms:/canvas-lms mmooc/canvas cp -a /opt/canvas-lms/vendor/bundle /canvas-lms/vendor
+    docker run --rm -v $(pwd)/canvas-lms:/canvas-lms mmooc/canvas cp -a /opt/canvas-lms/.bundle /canvas-lms/
+    docker run --rm -v $(pwd)/canvas-lms:/canvas-lms mmooc/canvas cp /opt/canvas-lms/Gemfile.lock /canvas-lms/
+    docker run --rm -v $(pwd)/canvas-lms:/canvas-lms mmooc/canvas /bin/bash -c "cp /opt/canvas-lms/config/*.yml /canvas-lms/config"
+
+Compile assets
+
+    docker run --rm -t -i -P -v $(pwd)/canvas-lms:/canvas-lms --link db:db -w /canvas-lms mmooc/canvas npm install
+    docker run --rm -t -i -P -v $(pwd)/canvas-lms:/canvas-lms --link db:db -w /canvas-lms mmooc/canvas bundle exec rake canvas:compile_assets
+
+
+Start the development server
+
+    ./mm rails-dev server
+
+
+# Syncing upstream
+
+    cd canvas-lms
+    git fetch upstream
+    git checkout master
+    git merge upstream/stable
+
+# Generating a self signed SSL certificate for use with HAProxy
+
+    SUBJECT='/C=US/ST=California/L=San Francisco/CN=test@example.com'
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout example.key -out example.crt -subj "$SUBJECT"
+    cat example.crt example.key > example.pem
+
+# Making releases
+
+To be documented ...
