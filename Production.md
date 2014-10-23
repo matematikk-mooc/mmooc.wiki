@@ -25,7 +25,7 @@ Set up the postgresql cluster, create database users and schemas.
 
 Start the PostgreSQL container.
 
-    docker run -d --env-file=env --volumes-from=db-data --name=db mmooc/db
+    docker run -d -P --env-file=env --volumes-from=db-data --name=db mmooc/db
 
 Then we need create tables and other schema objects, and insert initial data. 
 
@@ -33,10 +33,9 @@ Then we need create tables and other schema objects, and insert initial data.
 
 Finally we can start up the rest of the containers.
 
-    docker run -d --env-file=env --name=cache mmooc/cache
-    docker run -d --env-file=env --volumes-from=web-data --link=db:db --link=cache:cache --name=web mmooc/canvas
-    docker run -d --env-file=env --link=web:web --name=haproxy mmooc/haproxy
-
+    docker run -d -P --env-file=env --name=cache mmooc/cache
+    docker run -d -P --env-file=env --volumes-from=web-data --link=db:db --link=cache:cache --name=web mmooc/canvas
+    docker run -d -p 80:80 -p 443:443 --env-file=env --link=web:web --name=haproxy mmooc/haproxy
 
 # Upgrading
 
