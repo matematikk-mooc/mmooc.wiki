@@ -39,13 +39,38 @@ Finally we can start up the rest of the containers.
 
 # Upgrading
 
+    docker pull IMAGE
+    docker stop CONTAINER
+    docker rm CONTAINER
+    docker run ...
+
 # Process management
 
 # Metrics
 
-# Loggs
+# Logs
 
-# Taking backups
+STDOUT and STDERR from the process running inside a container
+
+    docker logs [db|cache|web|haproxy]
+
+Apache log files
+
+    docker run --rm -t -i --volumes-from=web-data busybox /bin/tail /var/log/apache2/access.log
+
+Rails log
+
+    docker run --rm -t -i --volumes-from=web-data busybox /bin/tail /opt/canvas-lms/log/production.log
+
+Canvas error messages are logged to a table. FIXME document how to query that table
+
+FIXME logs for haproxy and redis
+
+## Log rotation
+
+FIXME
+
+# Backups
 
 # Test releases
 
