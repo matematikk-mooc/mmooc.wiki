@@ -52,6 +52,8 @@ STDOUT and STDERR from the process running inside a container
 
 Apache log files
 
+    docker run --rm -t -i --volumes-from=web-data busybox /bin/sh
+    # ls /var/log/apache2
     docker run --rm -t -i --volumes-from=web-data busybox /bin/tail /var/log/apache2/access.log
 
 Rails log
