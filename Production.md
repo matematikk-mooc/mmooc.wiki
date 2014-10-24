@@ -32,6 +32,7 @@ Finally we can start up the rest of the containers.
     docker run -d -P --env-file=env --name=cache mmooc/cache
     docker run -d -P --env-file=env --volumes-from=web-data --link=db:db --link=cache:cache --name=web mmooc/canvas
     docker run -d -p 80:80 -p 443:443 --env-file=env --link=web:web --name=haproxy mmooc/haproxy
+    docker run -d --env-file=env --volumes-from=web-data --link db:db --link=cache:cache--name=jobs mmooc/canvas /opt/canvas-lms/script/canvas_init run
 
 # Upgrading
 
@@ -48,7 +49,7 @@ Finally we can start up the rest of the containers.
 
 STDOUT and STDERR from the process running inside a container
 
-    docker logs [db|cache|web|haproxy]
+    docker logs [db|cache|web|haproxy|jobs]
 
 Apache log files
 
