@@ -61,7 +61,12 @@ Rails log
 
     docker run --rm -t -i --volumes-from=web-data busybox /bin/tail /opt/canvas-lms/log/production.log
 
-Canvas error messages are logged to a table. FIXME document how to query that table
+Canvas error messages are logged to a table.
+
+    docker run --rm -t -i --link db:db mmooc/tools /bin/bash
+    psql --host=$DB_PORT_5432_TCP_ADDR --port=$DB_PORT_5432_TCP_PORT --username=canvas canvas_production
+    \x on
+    select * from error_reports;
 
 FIXME logs for haproxy and redis
 
