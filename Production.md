@@ -29,10 +29,10 @@ Then we need create tables and other schema objects, and insert initial data.
 
 Finally we can start up the rest of the containers.
 
-    docker run -d -P --env-file=env --name=cache mmooc/cache
-    docker run -d -P --env-file=env --volumes-from=web-data --link=db:db --link=cache:cache --name=web mmooc/canvas
-    docker run -d -p 80:80 -p 443:443 --env-file=env --link=web:web --name=haproxy mmooc/haproxy
-    docker run -d --env-file=env --volumes-from=web-data --link db:db --link=cache:cache--name=jobs mmooc/canvas /opt/canvas-lms/script/canvas_init run
+    docker run --name=cache   -d -P --env-file=env mmooc/cache
+    docker run --name=web     -d -P --env-file=env --volumes-from=web-data --link=db:db --link=cache:cache mmooc/canvas
+    docker run --name=haproxy -d -p 80:80 -p 443:443 --env-file=env --link=web:web mmooc/haproxy
+    docker run --name=jobs    -d --env-file=env --volumes-from=web-data --link db:db --link=cache:cache mmooc/canvas /opt/canvas-lms/script/canvas_init run
 
 # Upgrading
 
