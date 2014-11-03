@@ -21,7 +21,7 @@ Set up the postgresql cluster, create database users and schemas.
 
 Start the PostgreSQL container.
 
-    docker run -d -P --env-file=env --volumes-from=db-data --name=db mmooc/db
+    docker run --name=db -d -P --env-file=env --volumes-from=db-data mmooc/db
 
 Then we need create tables and other schema objects, and insert initial data. 
 
