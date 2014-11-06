@@ -7,8 +7,8 @@ The system requires one or more linux servers running [Docker][docker].
 Configuration
 
     curl -L -O https://raw.githubusercontent.com/matematikk-mooc/mmooc/master/env-example
-    mv env-example env
-    vi env
+    mv env-example /root/env
+    vi /root/env
 
 Create volume containers
 
