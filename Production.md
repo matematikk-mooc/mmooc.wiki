@@ -12,8 +12,8 @@ Configuration
 
 Create volume containers
 
-    docker_run -v /var/log/apache2 -v /opt/canvas-lms/log --name=web-data busybox /bin/echo "Volume created"
-    docker_run -v /var/lib/postgresql/9.1/main --name=db-data busybox /bin/echo "Volume created"
+    docker run -v /var/log/apache2 -v /opt/canvas-lms/log --name=web-data busybox /bin/echo "Volume created"
+    docker run -v /var/lib/postgresql/9.1/main --name=db-data busybox /bin/echo "Volume created"
 
 Set up the postgresql cluster, create database users and schemas.
 
