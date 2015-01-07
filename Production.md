@@ -43,7 +43,7 @@ Finally we can start up the rest of the containers.
 
 ## Upgrading canvas
 
-Before restarting run:
+Before restarting, run:
 
     docker run --rm -t -i --env-file=env --link db:db --link cache:cache mmooc/canvas /bin/bash
     cd /opt/canvas-lms
