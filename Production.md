@@ -41,6 +41,15 @@ Finally we can start up the rest of the containers.
     docker rm CONTAINER
     docker run ...
 
+## Upgrading canvas
+
+Before restarting run:
+
+    docker run --rm -t -i --env-file=env --link db:db --link cache:cache mmooc/canvas /bin/bash
+    cd /opt/canvas-lms
+    bundle exec rake db:migrate
+    bundle exec rake db:load_notifications
+
 # Process management
 
 # Metrics
