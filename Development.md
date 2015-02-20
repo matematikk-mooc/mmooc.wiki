@@ -4,7 +4,14 @@
     cd mmooc
     ./mgit clone
 
+Edit the configuration file
 
+    cp env-example env
+    vim env
+
+Boot it
+
+    ./mm boot
 
 Start the development server
 
