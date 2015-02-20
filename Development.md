@@ -15,9 +15,14 @@ Boot it
 
     ./mm boot
 
-# Start the development environment
+# Start the development container
 
     ./mm dev
+
+# Set up development container
+
+    apt-get install tmux ack-grep
+    git remote add upstream git@github.com:instructure/canvas-lms.git
 
 
 # Syncing upstream
