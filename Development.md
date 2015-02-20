@@ -38,13 +38,18 @@ Boot it
     bundle exec rake db:migrate
     bundle exec rake db:load_notifications
 
-# Generating a self signed SSL certificate for use with HAProxy
+# Start dev server
+
+    bundle exec rails s
+
+# Other useful stuff
+## Generating a self signed SSL certificate for use with HAProxy
 
     SUBJECT='/C=US/ST=California/L=San Francisco/CN=test@example.com'
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout example.key -out example.crt -subj "$SUBJECT"
     cat example.crt example.key > example.pem
 
-# Making releases
+## Making releases
 
 To be documented ...
 
