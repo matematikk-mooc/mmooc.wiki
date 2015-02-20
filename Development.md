@@ -38,6 +38,7 @@ Boot it
 ## Update dependencies etc.
 
     bundle update
+    npm update
     bundle exec rake db:migrate
     bundle exec rake db:load_notifications
     # and possibly (takes a long time ...)
