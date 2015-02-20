@@ -1,5 +1,7 @@
 # Setting up the development environment
 
+(If you are using boot2docker, you need to do the following commands in a "boot2docker terminal")
+
     git clone git@github.com:matematikk-mooc/mmooc
     cd mmooc
     ./mgit clone
