@@ -21,7 +21,7 @@ Boot it
 
 # Set up development container
 
-    apt-get install tmux ack-grep
+    apt-get install tmux ack-grep vim emacs-nox
     git remote add upstream git@github.com:instructure/canvas-lms.git
 
 
