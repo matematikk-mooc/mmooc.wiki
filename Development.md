@@ -15,9 +15,9 @@ Boot it
 
     ./mm boot
 
-Start the development server
+# Start the development environment
 
-    ./mm rails-dev server
+    ./mm dev
 
 
 # Syncing upstream
@@ -25,7 +25,13 @@ Start the development server
     cd canvas-lms
     git fetch upstream
     git checkout master
-    git merge upstream/stable
+    git merge upstream/master
+
+## Update dependencies etc.
+
+    bundle update
+    bundle exec rake db:migrate
+    bundle exec rake db:load_notifications
 
 # Generating a self signed SSL certificate for use with HAProxy
 
