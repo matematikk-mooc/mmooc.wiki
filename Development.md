@@ -23,6 +23,9 @@ Boot it
 
     apt-get install tmux ack-grep vim emacs-nox
     git remote add upstream https://github.com/instructure/canvas-lms.git
+    cat <<EOF > ~/.npmrc 
+    unsafe-perm = true
+    EOF
 
 
 # Syncing upstream
@@ -37,6 +40,8 @@ Boot it
     bundle update
     bundle exec rake db:migrate
     bundle exec rake db:load_notifications
+    # and possibly (takes a long time ...)
+    bundle exec rake canvas:compile_assets
 
 # Start dev server
 
