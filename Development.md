@@ -4,15 +4,6 @@
     cd mmooc
     ./mgit clone
 
-If you are using boot2docker:
-
-    ./b2d init
-
-To keep local Canvas changes in sync with boot2docker VM guest:
-
-    ./b2d watch
-
-*End boot2docker section*
 
 Copy dependencies and configuration from the pre-installed canvas.
 
@@ -47,3 +38,16 @@ Start the development server
 # Making releases
 
 To be documented ...
+
+
+# Old stuff. Don't read this
+
+If you are using boot2docker:
+
+    ./b2d init
+
+To keep local Canvas changes in sync with boot2docker VM guest:
+
+    ./b2d watch
+
+*End boot2docker section*
