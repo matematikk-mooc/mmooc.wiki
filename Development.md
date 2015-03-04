@@ -59,6 +59,15 @@ Boot it
 
 To be documented ...
 
+# Solutions to known problems
+
+## boot2docker
+
+### Clock is wrong
+
+See https://github.com/boot2docker/boot2docker/issues/290
+
+    sudo ntpclient -s -h pool.ntp.org
 
 # Old stuff. Don't read this
 
