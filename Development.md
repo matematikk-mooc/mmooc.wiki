@@ -59,6 +59,12 @@ Boot it
 
 To be documented ...
 
+## Running selenium tests
+
+    docker run -d -p 4444:4444 --name=selenium selenium/standalone-firefox
+
+Remember to inlcude `--link=selenium:selenium`in `docker run` command
+
 # Solutions to known problems
 
 ## boot2docker
