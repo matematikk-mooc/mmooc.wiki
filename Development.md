@@ -63,6 +63,11 @@ To be documented ...
 
     docker run -d -p 4444:4444 --name=selenium selenium/standalone-firefox
 
+## Running 'mark as done tests'
+
+    bundle exec rspec spec/apis/v1/context_module_items_api_spec.rb:1137 spec/models/context_module_progression_spec.rb:220 spec/presenters/mark_done_presenter_spec.rb 
+    bundle exec rspec spec/selenium/context_modules_student_spec.rb:391  
+
 Remember to inlcude `--link=selenium:selenium`in `docker run` command
 
 # Solutions to known problems
