@@ -8,6 +8,17 @@
 | frontend | Custom javascript and CSS  for Canvas-LMS |
 | canvas-lms | Fork of Instructor Canvas LMS |
 
+# Overview of Docker images
+
+| Image | Repository | Description |
+|---|---|---|
+| mmooc/db      | |
+| mmooc/cache   | |
+| mmooc/canvas  | |
+| mmooc/haproxy | |
+| mmooc/tools   | |
+| mmooc/dev     | |
+
 # Setting up the development environment
 
 (If you are using boot2docker, you need to do the following commands in a "boot2docker terminal")
