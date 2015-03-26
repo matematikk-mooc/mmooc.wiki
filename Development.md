@@ -12,12 +12,12 @@
 
 | Image | Repository | Description |
 |---|---|---|
-| mmooc/db      | |
-| mmooc/cache   | |
-| mmooc/canvas  | |
-| mmooc/haproxy | |
-| mmooc/tools   | |
-| mmooc/dev     | |
+| mmooc/db      | mmooc-docker-db      | PostgreSQL
+| mmooc/cache   | mmooc-docker-cache   | Redis
+| mmooc/canvas  | mmooc-docker-canvas  | Canvas, Apache with Phuison Passenger
+| mmooc/haproxy | mmooc-docker-haproxy | SSL termination, potential for load balancing
+| mmooc/tools   | mmooc-docker-tools   | Useful utilities for interacting with the production system
+| mmooc/dev     | mmooc-docker-dev     | Development environment (builds on mmooc/canvas)
 
 # Setting up the development environment
 
