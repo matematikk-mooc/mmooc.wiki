@@ -1,3 +1,13 @@
+# Overview of Github repositories
+
+| Repository | Description |
+|---|---|
+| mmooc | Utility repository for the Matematikk-MOOC project |
+| mmooc-docker-* | Several repositories for building docker images. (One per image) |
+| matematikk-mooc.github.io | The homepage source |
+| frontend | Custom javascript and CSS  for Canvas-LMS |
+| canvas-lms | Fork of Instructor Canvas LMS |
+
 # Setting up the development environment
 
 (If you are using boot2docker, you need to do the following commands in a "boot2docker terminal")
